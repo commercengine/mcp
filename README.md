@@ -221,12 +221,21 @@ Keep the version, identity and endpoint consistent across the manifests. There i
 intentionally no root `.mcp.json`: Claude Code declares its HTTP server inline,
 so Cursor cannot shadow the portable `mcp.json` with a legacy file.
 
+Claude's plugin lives in `claude/`, and the root `.claude-plugin/marketplace.json`
+points at it. Claude's plugin directory reads and scans only the folder submitted
+to it, and from an organisation that is not Verified it accepts Markdown, text,
+JSON and images there and refuses scripts and other clients' manifests. So that
+folder holds its manifest, its own copy of the icon at `.claude-plugin/icon.png`,
+the README the directory shows as the listing, and the license, and nothing else.
+Submit it in Claude's developer portal with the plugin path `claude`. The portal
+runs more checks than the command below does.
+
 Validate with Python 3 and `jsonschema` (the example uses an isolated uv environment):
 
 ```bash
 uv run --with jsonschema==4.23.0 python scripts/validate.py
 claude plugin validate .
-claude plugin validate .claude-plugin/plugin.json
+claude plugin validate ./claude --strict --profile directory
 ```
 
 The schema check downloads the versioned official Agent Plugins and MCP Registry

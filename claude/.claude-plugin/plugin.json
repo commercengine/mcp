@@ -18,7 +18,7 @@
     "mcp"
   ],
   "displayName": "Commerce Engine",
-  "icon": "./assets/icon-512.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://www.commercengine.io/docs/ai/mcp-connector",
   "supportUrl": "https://www.commercengine.io/contact-us",
   "privacyPolicyUrl": "https://www.commercengine.io/privacy-policy",
