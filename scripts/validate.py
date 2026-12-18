@@ -60,6 +60,35 @@ def schema_check(root, name, openai_archive=False):
     print(f"  schema sha256: {hashlib.sha256(payload).hexdigest()}")
 
 
+CLAUDE_TEXT = {"README.md", "LICENSE", ".claude-plugin/plugin.json"}
+CLAUDE_ICON = ".claude-plugin/icon.png"
+
+
+def claude_folder_check(root, claude, ui):
+    """Claude's plugin directory reads and scans only `claude/`, the folder submitted to it.
+
+    It accepts Markdown, text, JSON and images there from an organization that is not Verified,
+    and refuses scripts and other clients' manifests, which is why they stay at the root.
+    """
+    folder = root / "claude"
+    files = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()}
+    check(files == CLAUDE_TEXT | {CLAUDE_ICON}, f"Unexpected files in claude/: {sorted(files)}")
+    check(not any(p.is_symlink() for p in folder.rglob("*")), "Symlink in claude/")
+    check(claude["icon"] == "./" + CLAUDE_ICON, "Claude icon path")
+    check((folder / CLAUDE_ICON).read_bytes() == (root / ui["logo"]).read_bytes(), "Claude icon drift")
+    check((folder / "LICENSE").read_bytes() == (root / "LICENSE").read_bytes(), "Claude license drift")
+    prose, fenced = [], False
+    for line in (folder / "README.md").read_text().splitlines():
+        if line.startswith("```"):
+            fenced = not fenced
+        elif not fenced:
+            prose.append(line)
+    words = len(" ".join(prose).split())
+    check(words >= 40, "Claude README under the directory's 40 words")
+    check("@" not in " ".join(prose) and "assets/" not in " ".join(prose), "Claude README: bare @ or an image path")
+    print(f"PASS Claude plugin folder: {len(files)} files, README {words} words outside code blocks, icon and license match the root's")
+
+
 def validate(root, archive=False):
     for name in ("plugin.json", "mcp.json"):
         schema_check(root, name, openai_archive=archive and name == "mcp.json")
@@ -125,13 +154,13 @@ def validate(root, archive=False):
     print("PASS Plugin Creator local checklist: connection config, 5 positive + 3 negative draft cases, release notes, no app bindings/headers")
     if not archive:
         schema_check(root, "server.json")
-        for name in (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", "gemini-extension.json"):
+        for name in ("claude/.claude-plugin/plugin.json", ".cursor-plugin/plugin.json", "gemini-extension.json"):
             other = read(root, name)
             check(other["name"] == NAME and other["version"] == p["version"], f"Identity drift: {name}")
             check(other["description"] == p["description"], f"Description drift: {name}")
-        claude = read(root, ".claude-plugin/plugin.json")
+        claude = read(root, "claude/.claude-plugin/plugin.json")
         check(claude["mcpServers"] == {NAME: {"type": "http", "url": URL}}, "Claude endpoint")
-        check(claude["icon"] == ui["logo"], "Claude icon drift")
+        claude_folder_check(root, claude, ui)
         for key in ("documentationUrl", "supportUrl", "privacyPolicyUrl", "termsOfServiceUrl"):
             check(claude[key].startswith("https://"), f"Claude URL: {key}")
         cursor = read(root, ".cursor-plugin/plugin.json")
@@ -142,7 +171,7 @@ def validate(root, archive=False):
         check(registry["name"] == "io.github.commercengine/mcp" and registry["version"] == p["version"], "Registry identity")
         check(registry["remotes"] == [{"type": "streamable-http", "url": URL}], "Registry endpoint")
         cm = read(root, ".claude-plugin/marketplace.json")
-        check(cm["name"] == NAME and cm["plugins"] == [{"name": NAME, "source": "./"}], "Claude marketplace")
+        check(cm["name"] == NAME and cm["plugins"] == [{"name": NAME, "source": "./claude"}], "Claude marketplace")
         om = read(root, ".agents/plugins/marketplace.json")
         check(om["name"] == NAME and len(om["plugins"]) == 1, "Codex marketplace")
         entry = om["plugins"][0]

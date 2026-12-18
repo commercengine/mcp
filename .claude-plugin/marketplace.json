@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "commerce-engine",
-      "source": "./"
+      "source": "./claude"
     }
   ],
   "description": "The hosted Commerce Engine MCP connector."
