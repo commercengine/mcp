@@ -1,8 +1,8 @@
 # Commerce Engine
 
-Connect Claude to your Commerce Engine store. Work on products, categories,
-inventory, media, coupons, promotions, sales channels and marketplaces, and
-search and read orders, using your own account and permissions.
+Connect Claude to your Commerce Engine store. Work on your catalog, offers,
+sales channels, marketplace, shipments, customers and store settings, read your
+orders, and chart your store's numbers, using your own account and permissions.
 
 The plugin adds one remote MCP server, the hosted Commerce Engine connector. It
 runs nothing on your machine and holds no credentials.
@@ -18,6 +18,21 @@ In Claude Code:
 ```text
 /plugin install commerce-engine --marketplace commercengine/mcp
 ```
+
+## What it can do
+
+- **Catalog:** products, variants, categories, attributes, inventory and media.
+- **Selling:** coupons, promotions, loyalty programs, storefront sales channels,
+  and marketplace listings, prices, reviews and sellers.
+- **Orders and shipments:** search and read orders, receipts and invoices; create,
+  update, merge, approve, reject and cancel shipments.
+- **Customers:** create and update customers, their groups, attributes and
+  required documents.
+- **Analytics:** answer questions about sales, orders, customers and traffic, and
+  draw the answer as a chart.
+- **Store setup:** tax, brand, credit line, payout and shipping settings,
+  warehouses, shipping zones and methods, webhooks, templates and policies, and
+  imports from Shopify and WooCommerce.
 
 ## What you need
 
@@ -51,15 +66,17 @@ updates, deletes, publishing and syncing in Live.
 - “Create a category called Accessories under Men.”
 - “Find the WELCOME10 coupon.”
 - “Show me the most recent orders.”
+- “Chart net revenue by day for the last 30 days.”
 - “List the sellers waiting for approval on my marketplace.”
 
 ## What it does not do
 
-The connector can read orders, but cannot cancel, refund or edit them. It can
-find customers, but cannot edit them. Payment, store-setting, user and role
-changes belong in the admin app. Marketplace channels are set up in the admin
-app too, because they need the marketplace's API credentials, which never pass
-through a chat.
+It moves no money: it takes no payments and makes no refunds. Cancelling a
+shipment refunds nothing; to refund a customer, cancel and refund the shipment in
+the admin app. It reads orders and cannot edit or cancel them. It reads team
+members and cannot change users or roles, and it reads payment integrations
+without changing them. Marketplace channels are set up in the admin app, because
+they need the marketplace's API credentials, which never pass through a chat.
 
 ## Privacy, help and disconnecting
 

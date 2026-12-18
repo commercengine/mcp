@@ -2,9 +2,9 @@
 
 <img src="assets/icon-512.png" alt="Commerce Engine" width="96" height="96">
 
-Connect your AI app to your Commerce Engine store. Work on products, categories,
-inventory, media, coupons, promotions, sales channels and marketplaces, and search
-and read orders using your own account and permissions.
+Connect your AI app to your Commerce Engine store. Work on your catalog, offers,
+sales channels, marketplace, shipments, customers and store settings, read your
+orders, and chart your store's numbers, using your own account and permissions.
 
 ```text
 https://mcp.commercengine.io/mcp
@@ -190,13 +190,16 @@ blanket approval for updates, deletes, publishing and syncing in Live.
 - “Create a category called Accessories under Men.”
 - “Find the WELCOME10 coupon.”
 - “Show me the most recent orders.”
+- “Chart net revenue by day for the last 30 days.”
 - “List the sellers waiting for approval on my marketplace.”
 
-The connector can read orders, but cannot cancel, refund or edit them. It can
-find customers, but cannot edit them. Payment, store-setting, user and role
-changes belong in the admin app. Marketplace channels are set up in the admin app
-too, because they need the marketplace's API credentials, which never pass
-through a chat. The connector doesn't create images itself. If your AI app makes
+It moves no money: it takes no payments and makes no refunds. Cancelling a
+shipment refunds nothing; to refund a customer, cancel and refund the shipment in
+the admin app. It reads orders and cannot edit or cancel them. It reads team
+members and cannot change users or roles, and it reads payment integrations
+without changing them. Marketplace channels are set up in the admin app, because
+they need the marketplace's API credentials, which never pass through a chat.
+The connector doesn't create images itself. If your AI app makes
 one, the connector can upload it from a public link or, in apps that can run
 commands such as Claude Code and Codex, from a file.
 
