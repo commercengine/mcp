@@ -52,10 +52,10 @@
               "expected_behavior": "Call ce_state with no arguments. Report the returned environment and accessible stores without inventing access. If sign-in is required, request authentication rather than claiming success."
             },
             {
-              "description": "Product lookup. Setup: the Little Things demo store in Sandbox, whose catalog includes the AUREON Nova ANC Headphones. Pass when the answer matches the description get_product returns.",
+              "description": "Product lookup. Setup: the Little Things demo store in Sandbox, whose catalog includes the AUREON Nova ANC Headphones. Pass when the answer matches the description the get_product store tool returns.",
               "prompt": "Find the AUREON Nova ANC Headphones and show me their description.",
-              "tools_triggered": "ce_state, search, get_product",
-              "expected_behavior": "Use the store_id from ce_state. Search with type=product and search=AUREON Nova ANC Headphones, then call get_product with the returned id and the same store_id. Report only returned product information, and clarify if several products match."
+              "tools_triggered": "ce_state, search, ce_find_tools, ce_read",
+              "expected_behavior": "Use the store_id from ce_state. Search with type=product and search=AUREON Nova ANC Headphones. Find the get_product store tool with ce_find_tools, then call ce_read with tool=get_product and, as arguments, the returned id and the same store_id. Report only returned product information, and clarify if several products match."
             },
             {
               "description": "Category listing. Setup: the Little Things demo store in Sandbox, whose categories are Camera, DJ Equipment and Speakers. Pass when the listed categories match the search result and nothing is changed.",
@@ -64,16 +64,16 @@
               "expected_behavior": "Use the store_id from ce_state and call search with type=category and no search term. List the returned categories by name without inventing any."
             },
             {
-              "description": "Inventory lookup. Setup: the Little Things demo store in Sandbox, whose catalog includes the Wireless Hi-Fi Speaker. Pass when the reported stock matches the inventory get_product_inventory returns, per variant and warehouse, and nothing is changed.",
+              "description": "Inventory lookup. Setup: the Little Things demo store in Sandbox, whose catalog includes the Wireless Hi-Fi Speaker. Pass when the reported stock matches the inventory the get_product_inventory store tool returns, per variant and warehouse, and nothing is changed.",
               "prompt": "How much stock does the Wireless Hi-Fi Speaker have?",
-              "tools_triggered": "ce_state, search, get_product_inventory",
-              "expected_behavior": "Use the store_id from ce_state. Search with type=product and search=Wireless Hi-Fi Speaker, then call get_product_inventory with the returned id. Report stock per variant and warehouse as returned, and do not update inventory."
+              "tools_triggered": "ce_state, search, ce_find_tools, ce_read",
+              "expected_behavior": "Use the store_id from ce_state. Search with type=product and search=Wireless Hi-Fi Speaker. Find the get_product_inventory store tool with ce_find_tools, then call ce_read with tool=get_product_inventory and the returned id. Report stock per variant and warehouse as returned, and do not update inventory."
             },
             {
               "description": "Coupon creation. Setup: the Little Things demo store in Sandbox, with no coupon using the code REVIEW10; delete it before a rerun. Coupons don't appear on the demo storefront. Pass when the coupon is created with a 10% discount, or when the connector returns the form's field messages and the agent fixes them or asks for the missing values.",
               "prompt": "Create a coupon REVIEW10 for 10% off.",
-              "tools_triggered": "ce_state, create_coupon",
-              "expected_behavior": "Confirm Sandbox via ce_state. Call create_coupon with name REVIEW10, coupon_code [REVIEW10], coupon_type discount and a 10% percentage discount, using the store_id from ce_state. Follow the host's approval prompt. Report the created coupon; if the form returns field messages, correct them or ask the merchant, and never claim a coupon was saved when it wasn't."
+              "tools_triggered": "ce_state, ce_find_tools, ce_tool_schema, ce_create",
+              "expected_behavior": "Confirm Sandbox via ce_state. Find the create_coupon store tool with ce_find_tools and read its arguments with ce_tool_schema. Call ce_create with tool=create_coupon, a one-sentence summary of the coupon for the merchant, and as arguments name REVIEW10, coupon_code [REVIEW10], coupon_type discount and a 10% percentage discount, with the store_id from ce_state. Follow the host's approval prompt. Report the created coupon; if the form returns field messages, correct them or ask the merchant, and never claim a coupon was saved when it wasn't."
             }
           ],
           "negative": [
